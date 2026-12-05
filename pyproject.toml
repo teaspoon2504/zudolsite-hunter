@@ -32,6 +32,7 @@ dev = [
 
 [project.scripts]
 judol-scan = "judol_scanner.cli:app"
+zudol-scan = "judol_scanner.cli:app"
 
 [tool.hatch.build.targets.wheel]
 packages = ["judol_scanner"]
