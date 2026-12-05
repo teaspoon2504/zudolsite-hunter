@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zudol List Uploader</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="28" height="28" class="brand-mark">
+      <div>
+        <h1>Zudol List Uploader</h1>
+        <p id="activeTabLabel" class="tab-label">Memeriksa tab aktif...</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div id="globalAlert" class="banner" role="alert" hidden></div>
+
+    <section class="stage stage-upload" aria-labelledby="headingUpload">
+      <div class="stage-head">
+        <h2 id="headingUpload">1. Daftar Situs</h2>
+        <span id="queueCountSummary" class="count-readout">0 item</span>
+      </div>
+
+      <div class="upload-zone" id="dropZone">
+        <input
+          type="file"
+          id="fileInput"
+          class="sr-only"
+          accept=".md,.csv,.json,.txt,text/markdown,text/csv,application/json,text/plain"
+        >
+        <p class="upload-copy">Unggah file daftar hasil scan (<code>.md</code>, <code>.csv</code>, <code>.json</code>, atau <code>.txt</code>) atau tarik file ke area ini.</p>
+        <div class="upload-actions">
+          <button type="button" id="chooseFileBtn" class="btn btn-secondary">Pilih File Daftar</button>
+          <button type="button" id="clearListBtn" class="btn btn-ghost" disabled>Kosongkan</button>
+        </div>
+        <p id="fileMeta" class="meta-line" aria-live="polite">Belum ada file diunggah.</p>
+      </div>
+
+      <fieldset class="inline-fieldset">
+        <legend>Format alamat saat impor</legend>
+        <label class="radio-opt" for="granUrl">
+          <input type="radio" id="granUrl" name="granularity" value="url" checked>
+          <span>URL lengkap</span>
+        </label>
+        <label class="radio-opt" for="granDomain">
+          <input type="radio" id="granDomain" name="granularity" value="domain">
+          <span>Domain saja</span>
+        </label>
+      </fieldset>
+
+      <details class="disclosure">
+        <summary>Tempel daftar manual (opsional)</summary>
+        <div class="disclosure-body">
+          <label for="manualText" class="field-label">Satu alamat per baris atau tempel tabel Markdown</label>
+          <textarea
+            id="manualText"
+            rows="3"
+            placeholder="https://contoh-situs.example/"
+          ></textarea>
+          <button type="button" id="addManualBtn" class="btn btn-secondary btn-sm">Tambahkan ke Daftar</button>
+        </div>
+      </details>
+    </section>
+
+    <section class="stage stage-mapping" aria-labelledby="headingMapping">
+      <div class="stage-head">
+        <h2 id="headingMapping">2. Target Form Halaman</h2>
+        <button type="button" id="detectBtn" class="btn btn-secondary btn-sm">Pindai Halaman</button>
+      </div>
+
+      <p id="detectStatus" class="meta-line" aria-live="polite">
+        Buka halaman website tujuan, lalu klik Pindai Halaman untuk mendeteksi field input dan tombol CTA.
+      </p>
+
+      <div class="selector-group">
+        <label for="inputSelect" class="field-label">Field input alamat situs</label>
+        <select id="inputSelect" class="select-control">
+          <option value="">Belum ada field terdeteksi</option>
+        </select>
+        <div class="inline-tools">
+          <button type="button" id="pickInputBtn" class="btn btn-ghost btn-sm">Pilih di Halaman</button>
+          <button type="button" id="highlightInputBtn" class="btn btn-ghost btn-sm" disabled>Sorot</button>
+        </div>
+        <label for="inputSelectorManual" class="sr-only">CSS selector field input</label>
+        <input
+          type="text"
+          id="inputSelectorManual"
+          class="mono-input"
+          placeholder="CSS selector input (otomatis terisi)"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="selector-group">
+        <label for="ctaSelect" class="field-label">Tombol CTA kirim / tambah</label>
+        <select id="ctaSelect" class="select-control">
+          <option value="">Belum ada tombol terdeteksi</option>
+        </select>
+        <div class="inline-tools">
+          <button type="button" id="pickCtaBtn" class="btn btn-ghost btn-sm">Pilih di Halaman</button>
+          <button type="button" id="highlightCtaBtn" class="btn btn-ghost btn-sm" disabled>Sorot</button>
+        </div>
+        <label for="ctaSelectorManual" class="sr-only">CSS selector tombol CTA</label>
+        <input
+          type="text"
+          id="ctaSelectorManual"
+          class="mono-input"
+          placeholder="CSS selector tombol CTA (otomatis terisi)"
+          autocomplete="off"
+        >
+      </div>
+
+      <details class="disclosure">
+        <summary>Isi field keterangan tambahan (opsional)</summary>
+        <div class="disclosure-body">
+          <label for="noteSelect" class="field-label">Field keterangan / deskripsi</label>
+          <select id="noteSelect" class="select-control">
+            <option value="">Tidak digunakan</option>
+          </select>
+          <label for="noteValue" class="field-label">Teks keterangan tetap untuk setiap item</label>
+          <input
+            type="text"
+            id="noteValue"
+            class="text-control"
+            placeholder="Contoh: Indikasi situs judi online"
+          >
+        </div>
+      </details>
+    </section>
+
+    <section class="stage stage-runner" aria-labelledby="headingRunner">
+      <div class="stage-head">
+        <h2 id="headingRunner">3. Otomasi Upload 1 per 1</h2>
+        <span id="runStateBadge" class="state-chip state-idle">Siap</span>
+      </div>
+
+      <div class="settings-row">
+        <div class="setting-field">
+          <label for="delayInput" class="field-label">Jeda per item (detik)</label>
+          <input type="number" id="delayInput" class="text-control" min="0.5" max="60" step="0.5" value="2.5">
+        </div>
+        <label class="checkbox-opt" for="waitReloadCheck">
+          <input type="checkbox" id="waitReloadCheck" checked>
+          <span>Tunggu halaman selesai memuat setelah klik CTA</span>
+        </label>
+      </div>
+
+      <div class="runner-controls">
+        <button type="button" id="startBtn" class="btn btn-primary" disabled>Mulai Upload</button>
+        <button type="button" id="pauseBtn" class="btn btn-secondary" hidden>Jeda</button>
+        <button type="button" id="resumeBtn" class="btn btn-primary" hidden>Lanjutkan</button>
+        <button type="button" id="skipBtn" class="btn btn-ghost" hidden>Lewati</button>
+        <button type="button" id="stopBtn" class="btn btn-danger" hidden>Berhenti</button>
+      </div>
+
+      <div class="progress-block" aria-live="polite">
+        <div class="progress-meta">
+          <span id="progressText">0 dari 0 diproses</span>
+          <span id="progressStats" class="tabular">Terkirim: 0 | Gagal: 0</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="queue-tools">
+        <button type="button" id="retryFailedBtn" class="btn btn-ghost btn-sm" disabled>Ulangi yang Gagal</button>
+        <button type="button" id="exportLogBtn" class="btn btn-ghost btn-sm" disabled>Unduh Log (.md)</button>
+      </div>
+
+      <div id="queueEmpty" class="empty-state">
+        <p>Belum ada daftar situs di antrean. Unggah file daftar pada bagian 1 untuk memulai otomasi.</p>
+      </div>
+
+      <ol id="queueList" class="queue-list" hidden></ol>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Data diproses lokal di browser Anda. Jika halaman menampilkan CAPTCHA, otomasi otomatis dijeda agar Anda selesaikan manual.</p>
+  </footer>
+
+  <script src="parser.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
