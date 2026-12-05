@@ -38,6 +38,9 @@
     progressStats: document.getElementById("progressStats"),
     progressBar: document.getElementById("progressBar"),
     progressFill: document.getElementById("progressFill"),
+    statPending: document.getElementById("statPending"),
+    statDone: document.getElementById("statDone"),
+    statFailed: document.getElementById("statFailed"),
     retryFailedBtn: document.getElementById("retryFailedBtn"),
     exportLogBtn: document.getElementById("exportLogBtn"),
     queueEmpty: document.getElementById("queueEmpty"),
@@ -252,8 +255,13 @@
     const doneCount = state.items.filter((i) => i.status === "done").length;
     const failedCount = state.items.filter((i) => i.status === "failed").length;
     const skippedCount = state.items.filter((i) => i.status === "skipped").length;
+    const pendingCount = state.items.filter((i) => i.status === "pending" || i.status === "uploading").length;
     const processed = doneCount + failedCount + skippedCount;
     const pct = total > 0 ? Math.round((processed / total) * 100) : 0;
+
+    if (el.statPending) el.statPending.textContent = String(pendingCount);
+    if (el.statDone) el.statDone.textContent = String(doneCount);
+    if (el.statFailed) el.statFailed.textContent = String(failedCount);
 
     el.progressText.textContent = `${processed} dari ${total} diproses`;
     el.progressStats.textContent = `Terkirim: ${doneCount} | Gagal: ${failedCount}`;

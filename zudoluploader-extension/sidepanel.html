@@ -7,23 +7,26 @@
   <link rel="stylesheet" href="sidepanel.css">
 </head>
 <body>
-  <header class="app-header">
-    <div class="brand">
-      <img src="icons/icon48.png" alt="" width="28" height="28" class="brand-mark">
-      <div>
-        <h1>Zudol List Uploader</h1>
-        <p id="activeTabLabel" class="tab-label">Memeriksa tab aktif...</p>
+  <header class="nav-shell">
+    <div class="nav-island">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" width="32" height="32" class="brand-mark">
+        <div class="brand-copy">
+          <h1>ZUDOL UPLOADER</h1>
+          <p id="activeTabLabel" class="tab-label">Memeriksa tab aktif...</p>
+        </div>
       </div>
+      <span id="runStateBadge" class="state-chip state-idle">Siap</span>
     </div>
   </header>
 
   <main class="workspace">
     <div id="globalAlert" class="banner" role="alert" hidden></div>
 
-    <section class="stage stage-upload" aria-labelledby="headingUpload">
+    <section class="panel panel-yellow" aria-labelledby="headingUpload">
       <div class="stage-head">
-        <h2 id="headingUpload">1. Daftar Situs</h2>
-        <span id="queueCountSummary" class="count-readout">0 item</span>
+        <h2 id="headingUpload">1. DAFTAR SITUS</h2>
+        <span id="queueCountSummary" class="count-pill">0 item</span>
       </div>
 
       <div class="upload-zone" id="dropZone">
@@ -33,15 +36,15 @@
           class="sr-only"
           accept=".md,.csv,.json,.txt,text/markdown,text/csv,application/json,text/plain"
         >
-        <p class="upload-copy">Unggah file daftar hasil scan (<code>.md</code>, <code>.csv</code>, <code>.json</code>, atau <code>.txt</code>) atau tarik file ke area ini.</p>
+        <p class="upload-copy">Unggah file daftar hasil scan (<code>.md</code>, <code>.csv</code>, <code>.json</code>, atau <code>.txt</code>) atau tarik file ke kotak ini.</p>
         <div class="upload-actions">
-          <button type="button" id="chooseFileBtn" class="btn btn-secondary">Pilih File Daftar</button>
-          <button type="button" id="clearListBtn" class="btn btn-ghost" disabled>Kosongkan</button>
+          <button type="button" id="chooseFileBtn" class="btn btn-dark">Pilih File Daftar</button>
+          <button type="button" id="clearListBtn" class="btn btn-soft" disabled>Kosongkan</button>
         </div>
         <p id="fileMeta" class="meta-line" aria-live="polite">Belum ada file diunggah.</p>
       </div>
 
-      <fieldset class="inline-fieldset">
+      <fieldset class="inline-fieldset fieldset-on-yellow">
         <legend>Format alamat saat impor</legend>
         <label class="radio-opt" for="granUrl">
           <input type="radio" id="granUrl" name="granularity" value="url" checked>
@@ -62,15 +65,15 @@
             rows="3"
             placeholder="https://contoh-situs.example/"
           ></textarea>
-          <button type="button" id="addManualBtn" class="btn btn-secondary btn-sm">Tambahkan ke Daftar</button>
+          <button type="button" id="addManualBtn" class="btn btn-dark btn-sm">Tambahkan ke Daftar</button>
         </div>
       </details>
     </section>
 
-    <section class="stage stage-mapping" aria-labelledby="headingMapping">
+    <section class="panel panel-white" aria-labelledby="headingMapping">
       <div class="stage-head">
-        <h2 id="headingMapping">2. Target Form Halaman</h2>
-        <button type="button" id="detectBtn" class="btn btn-secondary btn-sm">Pindai Halaman</button>
+        <h2 id="headingMapping">2. TARGET FORM</h2>
+        <button type="button" id="detectBtn" class="btn btn-compact-cyan btn-sm">Pindai Halaman</button>
       </div>
 
       <p id="detectStatus" class="meta-line" aria-live="polite">
@@ -83,8 +86,8 @@
           <option value="">Belum ada field terdeteksi</option>
         </select>
         <div class="inline-tools">
-          <button type="button" id="pickInputBtn" class="btn btn-ghost btn-sm">Pilih di Halaman</button>
-          <button type="button" id="highlightInputBtn" class="btn btn-ghost btn-sm" disabled>Sorot</button>
+          <button type="button" id="pickInputBtn" class="btn btn-soft btn-sm">Pilih di Halaman</button>
+          <button type="button" id="highlightInputBtn" class="btn btn-outline btn-sm" disabled>Sorot</button>
         </div>
         <label for="inputSelectorManual" class="sr-only">CSS selector field input</label>
         <input
@@ -102,8 +105,8 @@
           <option value="">Belum ada tombol terdeteksi</option>
         </select>
         <div class="inline-tools">
-          <button type="button" id="pickCtaBtn" class="btn btn-ghost btn-sm">Pilih di Halaman</button>
-          <button type="button" id="highlightCtaBtn" class="btn btn-ghost btn-sm" disabled>Sorot</button>
+          <button type="button" id="pickCtaBtn" class="btn btn-soft btn-sm">Pilih di Halaman</button>
+          <button type="button" id="highlightCtaBtn" class="btn btn-outline btn-sm" disabled>Sorot</button>
         </div>
         <label for="ctaSelectorManual" class="sr-only">CSS selector tombol CTA</label>
         <input
@@ -133,13 +136,12 @@
       </details>
     </section>
 
-    <section class="stage stage-runner" aria-labelledby="headingRunner">
+    <section class="panel panel-lavender" aria-labelledby="headingRunner">
       <div class="stage-head">
-        <h2 id="headingRunner">3. Otomasi Upload 1 per 1</h2>
-        <span id="runStateBadge" class="state-chip state-idle">Siap</span>
+        <h2 id="headingRunner">3. UPLOAD 1 PER 1</h2>
       </div>
 
-      <div class="settings-row">
+      <div class="settings-card">
         <div class="setting-field">
           <label for="delayInput" class="field-label">Jeda per item (detik)</label>
           <input type="number" id="delayInput" class="text-control" min="0.5" max="60" step="0.5" value="2.5">
@@ -151,11 +153,34 @@
       </div>
 
       <div class="runner-controls">
-        <button type="button" id="startBtn" class="btn btn-primary" disabled>Mulai Upload</button>
-        <button type="button" id="pauseBtn" class="btn btn-secondary" hidden>Jeda</button>
-        <button type="button" id="resumeBtn" class="btn btn-primary" hidden>Lanjutkan</button>
-        <button type="button" id="skipBtn" class="btn btn-ghost" hidden>Lewati</button>
+        <button type="button" id="startBtn" class="btn btn-primary-hero" disabled>
+          <span class="cta-tile" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 12V3M8 3L4 7M8 3L12 7" stroke="#38E8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 13.5H13" stroke="#38E8F5" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="cta-label">Mulai Upload</span>
+        </button>
+        <button type="button" id="pauseBtn" class="btn btn-dark" hidden>Jeda</button>
+        <button type="button" id="resumeBtn" class="btn btn-compact-cyan" hidden>Lanjutkan</button>
+        <button type="button" id="skipBtn" class="btn btn-soft" hidden>Lewati</button>
         <button type="button" id="stopBtn" class="btn btn-danger" hidden>Berhenti</button>
+      </div>
+
+      <div class="stat-strip" aria-live="polite">
+        <div class="stat-bar stat-bar-yellow">
+          <span class="stat-num tabular" id="statPending">0</span>
+          <span class="stat-caption">Menunggu</span>
+        </div>
+        <div class="stat-bar stat-bar-lime">
+          <span class="stat-num tabular" id="statDone">0</span>
+          <span class="stat-caption">Terkirim</span>
+        </div>
+        <div class="stat-bar stat-bar-orange">
+          <span class="stat-num tabular" id="statFailed">0</span>
+          <span class="stat-caption">Gagal</span>
+        </div>
       </div>
 
       <div class="progress-block" aria-live="polite">
@@ -169,8 +194,8 @@
       </div>
 
       <div class="queue-tools">
-        <button type="button" id="retryFailedBtn" class="btn btn-ghost btn-sm" disabled>Ulangi yang Gagal</button>
-        <button type="button" id="exportLogBtn" class="btn btn-ghost btn-sm" disabled>Unduh Log (.md)</button>
+        <button type="button" id="retryFailedBtn" class="btn btn-dark btn-sm" disabled>Ulangi yang Gagal</button>
+        <button type="button" id="exportLogBtn" class="btn btn-soft btn-sm" disabled>Unduh Log (.md)</button>
       </div>
 
       <div id="queueEmpty" class="empty-state">
@@ -181,8 +206,9 @@
     </section>
   </main>
 
-  <footer class="app-footer">
-    <p>Data diproses lokal di browser Anda. Jika halaman menampilkan CAPTCHA, otomasi otomatis dijeda agar Anda selesaikan manual.</p>
+  <footer class="closing-field">
+    <p class="closing-lead">LOKAL DAN TERKENDALI</p>
+    <p class="closing-copy">Data diproses lokal di browser Anda. Jika halaman menampilkan CAPTCHA, otomasi otomatis dijeda agar Anda selesaikan manual.</p>
   </footer>
 
   <script src="parser.js"></script>

@@ -189,7 +189,7 @@
 
     const prevOutline = target.style.outline;
     const prevOffset = target.style.outlineOffset;
-    target.style.outline = "3px solid #B93815";
+    target.style.outline = "3px solid #032D30";
     target.style.outlineOffset = "2px";
     setTimeout(() => {
       target.style.outline = prevOutline;
@@ -275,12 +275,12 @@
 
     pickerOverlay = document.createElement("div");
     pickerOverlay.style.cssText =
-      "position:fixed;pointer-events:none;z-index:2147483646;border:3px solid #B93815;background:rgba(185,56,21,0.12);border-radius:4px;";
+      "position:fixed;pointer-events:none;z-index:2147483646;border:3px solid #032D30;box-shadow:0 0 0 2px #38E8F5;background:rgba(56,232,245,0.18);border-radius:8px;";
     document.documentElement.appendChild(pickerOverlay);
 
     pickerBadge = document.createElement("div");
     pickerBadge.style.cssText =
-      "position:fixed;pointer-events:none;z-index:2147483647;background:#1C1917;color:#FFFFFF;font:600 12px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;padding:4px 8px;border-radius:4px;max-width:320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";
+      "position:fixed;pointer-events:none;z-index:2147483647;background:#032D30;color:#38E8F5;font:700 12px/1.3 'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;padding:5px 10px;border-radius:8px;max-width:320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";
     pickerBadge.textContent = "Arahkan kursor dan klik elemen target (Esc untuk batal)";
     pickerBadge.style.left = "12px";
     pickerBadge.style.top = "12px";
