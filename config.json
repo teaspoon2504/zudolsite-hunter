@@ -1,0 +1,180 @@
+{
+  "scan_mode": "hybrid",
+  "use_builtin_heuristics": true,
+  "thresholds": {
+    "review": 30,
+    "confirmed": 60
+  },
+  "default_export": {
+    "format": "md",
+    "md_style": "table",
+    "granularity": "url",
+    "include_relationships": [
+      "direct",
+      "mirror"
+    ]
+  },
+  "limits": {
+    "max_depth": 2,
+    "max_redirects": 5,
+    "max_body_mb": 5,
+    "timeout_seconds": 15,
+    "requests_per_second_per_domain": 2.0,
+    "max_workers": 20
+  },
+  "discovery_queries": [
+    "slot gacor hari ini link alternatif",
+    "daftar situs slot gacor maxwin",
+    "rtp live slot pragmatic play hari ini",
+    "situs slot deposit qris tanpa potongan",
+    "slot deposit dana 5000 tanpa potongan",
+    "situs togel online resmi terpercaya",
+    "bandar togel hadiah terbesar link alternatif",
+    "slot gacor scatter hitam mahjong ways",
+    "link alternatif slot88 resmi terbaru",
+    "daftar judi slot online gampang menang",
+    "situs slot pg soft gacor hari ini",
+    "sbobet link alternatif login daftar",
+    "live casino online deposit pulsa",
+    "bonus new member 100 slot gacor",
+    "pola gacor zeus olympus maxwin",
+    "site:.ac.id slot gacor",
+    "site:.go.id slot gacor",
+    "site:.sch.id slot gacor",
+    "site:.or.id slot gacor",
+    "site:pages.dev slot gacor",
+    "site:netlify.app slot gacor",
+    "site:vercel.app slot gacor",
+    "situs gacor88 maxwin daftar login",
+    "link alternatif togel 4d toto macau"
+  ],
+  "urlscan_queries": [
+    "page.title:\"slot gacor\"",
+    "page.title:\"rtp live\"",
+    "page.title:\"maxwin\"",
+    "page.title:\"togel\"",
+    "page.title:\"link alternatif\" AND page.title:\"slot\"",
+    "page.title:\"daftar slot\"",
+    "page.title:\"pragmatic play\"",
+    "page.title:\"pg soft\"",
+    "page.title:\"scatter hitam\"",
+    "page.title:\"toto macau\""
+  ],
+  "public_feeds": [
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/domains/gambling.onlydomains.txt"
+  ],
+  "ct_patterns": [
+    "%slotgacor%",
+    "%maxwin%",
+    "%slot88%",
+    "%gacor88%",
+    "%hoki88%",
+    "%jp88%",
+    "%togel%",
+    "%scatter%",
+    "%zeus88%",
+    "%pragmatic%"
+  ],
+  "keywords": [
+    {
+      "pattern": "slot gacor",
+      "type": "literal",
+      "weight": 25,
+      "enabled": true
+    },
+    {
+      "pattern": "rtp live slot",
+      "type": "literal",
+      "weight": 25,
+      "enabled": true
+    },
+    {
+      "pattern": "link alternatif",
+      "type": "literal",
+      "weight": 20,
+      "enabled": true
+    },
+    {
+      "pattern": "maxwin",
+      "type": "literal",
+      "weight": 20,
+      "enabled": true
+    },
+    {
+      "pattern": "scatter hitam",
+      "type": "literal",
+      "weight": 25,
+      "enabled": true
+    },
+    {
+      "pattern": "togel online",
+      "type": "literal",
+      "weight": 25,
+      "enabled": true
+    },
+    {
+      "pattern": "toto macau",
+      "type": "literal",
+      "weight": 20,
+      "enabled": true
+    },
+    {
+      "pattern": "judi online",
+      "type": "literal",
+      "weight": 10,
+      "enabled": true
+    },
+    {
+      "pattern": "deposit\\s+(pulsa|qris|dana|ovo|gopay)(\\s+tanpa\\s+potongan)?",
+      "type": "regex",
+      "weight": 25,
+      "enabled": true
+    },
+    {
+      "pattern": "(daftar|login)\\s+(slot|togel|sbobet|casino)",
+      "type": "regex",
+      "weight": 25,
+      "enabled": true
+    },
+    {
+      "pattern": "(pragmatic\\s+play|pg\\s+soft|habanero|spadegaming|joker123)",
+      "type": "regex",
+      "weight": 20,
+      "enabled": true
+    }
+  ],
+  "whitelist_domains": [
+    "kominfo.go.id",
+    "komdigi.go.id",
+    "polri.go.id",
+    "ppatk.go.id",
+    "ojk.go.id",
+    "wikipedia.org",
+    "kompas.com",
+    "detik.com",
+    "tempo.co",
+    "cnnindonesia.com",
+    "antaranews.com",
+    "liputan6.com",
+    "kumparan.com",
+    "bbc.com",
+    "github.com",
+    "youtube.com",
+    "facebook.com",
+    "instagram.com",
+    "tiktok.com",
+    "x.com",
+    "twitter.com",
+    "reddit.com"
+  ],
+  "negative_context_phrases": [
+    "pemberantasan judi online",
+    "satgas judi online",
+    "blokir situs judi",
+    "bahaya judi online",
+    "pencegahan judi online",
+    "penangkapan pelaku judi",
+    "siaran pers",
+    "pasal 27 ayat"
+  ]
+}
